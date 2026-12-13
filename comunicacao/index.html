@@ -13117,6 +13117,7 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
 }
 </style>
 
+<script src="../shared/guardioes-v90.js"></script>
 </head>
 <body>
   <script>
@@ -13601,7 +13602,7 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
         </div>
       </section>
 
-      <div id="modalTarefa" class="modal-backdrop no-print" onclick="fecharModalTarefa(event)">
+      <div id="modalTarefa" class="modal-backdrop no-print">
         <div class="modal" onclick="event.stopPropagation()">
           <div class="modal-head">
             <div>
@@ -13781,7 +13782,7 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
         </div>
       </section>
 
-      <div id="modalFuncionario" class="modal-backdrop no-print" onclick="fecharModalFuncionario(event)">
+      <div id="modalFuncionario" class="modal-backdrop no-print">
         <div class="modal" onclick="event.stopPropagation()">
           <div class="modal-head">
             <div>
@@ -13941,7 +13942,7 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
           </div>
         </div>
 
-        <div id="modalEscalaPessoas" class="modal-backdrop no-print" onclick="fecharModalPessoasEscala(event)">
+        <div id="modalEscalaPessoas" class="modal-backdrop no-print">
           <div class="modal" onclick="event.stopPropagation()">
             <div class="modal-head">
               <div>
@@ -14558,7 +14559,7 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
         </div>
       </section>
 
-      <div id="modalPermissoes" class="modal-backdrop no-print" onclick="fecharModalPermissoes()"><div id="modalPermissoesConteudo" class="modal" onclick="event.stopPropagation()"></div></div>
+      <div id="modalPermissoes" class="modal-backdrop no-print"><div id="modalPermissoesConteudo" class="modal" onclick="event.stopPropagation()"></div></div>
 
       <section id="config" class="page">
         <div class="section-card" id="configContent"></div>
@@ -14718,7 +14719,7 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
       </section>
     </div>
 
-    <div id="avChatNewModal" class="avchat-new-modal" hidden onclick="if(event.target===this)fecharNovaConversaChat()">
+    <div id="avChatNewModal" class="avchat-new-modal" hidden>
       <div class="avchat-new-card">
         <div class="avchat-new-title"><div><strong>Nova conversa</strong><small>Escolha com quem deseja falar.</small></div><button type="button" onclick="fecharNovaConversaChat()">✕</button></div>
         <label>Usuário</label>
@@ -14729,7 +14730,7 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
 
 
 
-    <div id="avChatGroupModal" class="avchat-new-modal" hidden onclick="if(event.target===this)fecharGrupoChatModal()">
+    <div id="avChatGroupModal" class="avchat-new-modal" hidden>
       <div class="avchat-new-card avchat-group-card">
         <div class="avchat-new-title"><div><strong id="avChatGroupModalTitle">Criar grupo</strong><small>Escolha um nome e os participantes da conversa.</small></div><button type="button" onclick="fecharGrupoChatModal()">✕</button></div>
         <input id="avChatGroupId" type="hidden" />
@@ -14743,14 +14744,14 @@ body:not(.dark-mode).avmail-mode:not(.avchat-mode) .avmail-email-subject{color:#
       </div>
     </div>
 
-    <div id="avChatInfoModal" class="avchat-info-overlay" hidden onclick="if(event.target===this)fecharInfoChatV5130()">
+    <div id="avChatInfoModal" class="avchat-info-overlay" hidden>
       <aside class="avchat-info-panel">
         <div class="avchat-info-top"><button type="button" onclick="fecharInfoChatV5130()">←</button><strong id="avChatInfoTitle">Dados</strong></div>
         <div id="avChatInfoBody" class="avchat-info-body"></div>
       </aside>
     </div>
 
-    <div id="avChatShareModal" class="avchat-new-modal" hidden onclick="if(event.target===this)fecharCompartilharSistemaChat()">
+    <div id="avChatShareModal" class="avchat-new-modal" hidden>
       <div class="avchat-new-card avchat-share-card">
         <div class="avchat-new-title"><div><strong>Enviar do Gerencial</strong><small>Compartilhe uma anotação ou tarefa diretamente nesta conversa.</small></div><button type="button" onclick="fecharCompartilharSistemaChat()">✕</button></div>
         <div class="avchat-share-tabs"><button id="avChatShareTabNota" class="active" type="button" onclick="setTipoCompartilharChat('NOTA')">📝 Anotações</button><button id="avChatShareTabTarefa" type="button" onclick="setTipoCompartilharChat('TAREFA')">✓ Tarefas</button></div>
@@ -28782,6 +28783,7 @@ window.addEventListener('load', async () => {
       return dados;
     }
     function paginaEditavelHTML(tpl,dados){
+      if(['ipc','pop','provador'].includes(String(tpl?.id||''))) return window.AVGuardioesV90.render(tpl,dados);
       if(tpl?.kind==='orcamento') return paginaOrcamentoHTML(dados);
       if(tpl?.kind==='contrato_vestuario') return paginaContratoVestuarioHTML(dados);
       if(tpl?.kind==='corporate_form') return paginaDocumentoCorporativoHTML(tpl,dados);
@@ -29306,6 +29308,7 @@ window.addEventListener('load', async () => {
     function imprimirModeloOperacao(){
       if(!document.querySelector('#operacaoPreview .operation-page')) return;
       const tpl=OPERATION_TEMPLATES[operacaoModeloAtual]||{};
+      if(['ipc','pop','provador'].includes(String(tpl.id||''))){window.AVGuardioesV90.print(tpl,lerFormularioOperacao()).catch(err=>{console.error(err);window.alert('Não foi possível preparar o Guardião para impressão.');});return;}
       const landscape=tpl.printOrientation==='landscape';
       let style=document.getElementById('dynamicOperationPagePrintStyle');
       if(!style){
@@ -32877,7 +32880,7 @@ function agAbrirDistribuicao(){agAbrirSubaba('distribuicao');agRenderDistribuica
 
 
 
-  <div id="agDistModal" class="modal-backdrop" onclick="if(event.target===this)agFecharMetaDia()">
+  <div id="agDistModal" class="modal-backdrop">
     <div class="modal ag-dist-modal">
       <div class="modal-head">
         <div>
@@ -35388,7 +35391,7 @@ window.addEventListener('beforeunload',function(){
   const baseCompose=window.abrirCompositorMensagem;
   if(typeof baseCompose==='function')window.abrirCompositorMensagem=function(){if(modoComunicacaoAVAtivo()&&!acesso(usuarioAtual?.operador).email){alert('O E-mail AV não está liberado para seu usuário.');return;}return baseCompose.apply(this,arguments)};
 
-  document.getElementById('avCommAccessModal')?.addEventListener('click',ev=>{if(ev.target?.id==='avCommAccessModal')fecharConfigAcessoComunicacaoV5150()});
+  
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!document.getElementById('avCommAccessModal')?.hidden)fecharConfigAcessoComunicacaoV5150()});
   setTimeout(()=>{try{normalizarConfigComunicacao();atualizarCampoLogin();atualizarResumoConfigAcesso();aplicarAcessos()}catch(_){}},0);
 })();
@@ -35769,7 +35772,7 @@ window.addEventListener('beforeunload',function(){
       const modal=document.createElement('div');
       modal.id='avCommPasswordModalV5154';modal.className='avcomm-password-overlay-v5154';modal.hidden=true;
       modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','avCommPasswordTitleV5154');
-      modal.onclick=function(ev){if(ev.target===modal)fecharMinhaSenhaComunicacaoV5154()};
+      
       modal.innerHTML=`<section class="avcomm-password-card-v5154" onclick="event.stopPropagation()">
         <header class="avcomm-password-head-v5154"><div><strong id="avCommPasswordTitleV5154">Alterar minha senha</strong><small id="avCommPasswordUserV5154">Valide a senha atual antes de definir uma nova.</small></div><button class="avcomm-password-close-v5154" type="button" onclick="fecharMinhaSenhaComunicacaoV5154()" aria-label="Fechar">×</button></header>
         <div class="avcomm-password-body-v5154">
@@ -36478,7 +36481,7 @@ window.addEventListener('beforeunload',function(){
     let ov=document.getElementById('avChatClearConfirmV9');if(ov)return ov;
     ov=document.createElement('div');ov.id='avChatClearConfirmV9';ov.className='avchat-confirm-overlay';ov.hidden=true;
     ov.innerHTML=`<div class="avchat-confirm-card" role="dialog" aria-modal="true" aria-labelledby="avChatClearTitleV9"><div class="avchat-confirm-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></div><h3 id="avChatClearTitleV9">Limpar conversa?</h3><p id="avChatClearTextV9">As mensagens serão removidas somente da sua visualização. A outra pessoa continuará com o histórico dela.</p><div class="avchat-confirm-actions"><button type="button" onclick="fecharConfirmacaoLimparConversaV9()">Cancelar</button><button class="danger" type="button" onclick="confirmarLimparConversaV9()">Limpar conversa</button></div></div>`;
-    ov.addEventListener('click',ev=>{if(ev.target===ov)window.fecharConfirmacaoLimparConversaV9();});document.body.appendChild(ov);return ov;
+    document.body.appendChild(ov);return ov;
   }
   window.abrirLimparConversaV9=function(){
     if(typeof chatSelecionadoValido==='function'&&!chatSelecionadoValido())return;
@@ -36649,7 +36652,7 @@ body.dark-mode .avchat-wallpaper-option span{color:#a4acb6;}
     if(ov) return ov;
     ov=document.createElement('div');ov.id='avChatWallpaperModalV10';ov.hidden=true;
     ov.innerHTML=`<div class="avchat-wallpaper-card" role="dialog" aria-modal="true" aria-labelledby="avWallpaperTitleV10"><div class="avchat-wallpaper-head"><div><h3 id="avWallpaperTitleV10">Plano de fundo</h3><p>Escolha o plano de fundo desta conversa. O modelo Avenida AV pode usar a cor atual do sistema para ganhar uma tonalização suave.</p></div><button class="avchat-wallpaper-close" type="button" onclick="fecharPlanoFundoChatV10()" aria-label="Fechar">×</button></div><div class="avchat-wallpaper-options"><button type="button" class="avchat-wallpaper-option" data-style="av-system"><div class="avchat-wallpaper-preview" data-preview="av-system"></div><strong>Avenida AV + cor do sistema</strong><span>Usa o wallpaper AV com a tonalidade do tema atual.</span></button><button type="button" class="avchat-wallpaper-option" data-style="av-dark"><div class="avchat-wallpaper-preview" data-preview="av-dark"></div><strong>Avenida AV original</strong><span>Modelo escuro padrão, mantendo a arte AV sem cor adicional.</span></button><button type="button" class="avchat-wallpaper-option" data-style="none"><div class="avchat-wallpaper-preview" data-preview="none"></div><strong>Sem plano de fundo</strong><span>Remove o wallpaper e volta para um fundo limpo da conversa.</span></button></div><div class="avchat-wallpaper-actions"><button type="button" class="secondary" onclick="fecharPlanoFundoChatV10()">Cancelar</button><button type="button" class="primary" onclick="confirmarPlanoFundoChatV10()">Aplicar</button></div></div>`;
-    ov.addEventListener('click',function(ev){if(ev.target===ov)window.fecharPlanoFundoChatV10();});
+    
     ov.querySelectorAll('.avchat-wallpaper-option').forEach(function(btn){btn.addEventListener('click',function(){escolhaModal=btn.dataset.style||'av-system';atualizarEstadoModal();});});
     document.body.appendChild(ov);return ov;
   }
@@ -36869,12 +36872,12 @@ body.dark-mode .avchat-pinned-bar-v11{background:linear-gradient(135deg,rgba(27,
   window.alternarFixarMensagemChatV11=function(id){const m=mensagemById(id);if(!m)return;toggleForMe(m,'chatFixadaPor');try{saveDB()}catch(_){}closeBubbleMenu();try{renderBatePapoAV()}catch(_){} };
   window.alternarSalvarMensagemChatV11=function(id){const m=mensagemById(id);if(!m)return;toggleForMe(m,'chatSalvaPor');try{saveDB()}catch(_){}closeBubbleMenu();try{renderBatePapoAV()}catch(_){} };
 
-  function ensureDeleteModal(){let ov=document.getElementById('avChatDeleteMessageV11');if(ov)return ov;ov=document.createElement('div');ov.id='avChatDeleteMessageV11';ov.className='avchat-v11-overlay';ov.hidden=true;ov.innerHTML='<div class="avchat-v11-card"><h3>Apagar mensagem?</h3><p>Esta mensagem será removida somente da sua visualização desta conversa.</p><div class="avchat-v11-actions"><button class="secondary" type="button" onclick="fecharExcluirMensagemChatV11()">Cancelar</button><button class="danger" type="button" onclick="confirmarExcluirMensagemChatV11()">Apagar</button></div></div>';ov.addEventListener('click',function(e){if(e.target===ov)window.fecharExcluirMensagemChatV11()});document.body.appendChild(ov);return ov}
+  function ensureDeleteModal(){let ov=document.getElementById('avChatDeleteMessageV11');if(ov)return ov;ov=document.createElement('div');ov.id='avChatDeleteMessageV11';ov.className='avchat-v11-overlay';ov.hidden=true;ov.innerHTML='<div class="avchat-v11-card"><h3>Apagar mensagem?</h3><p>Esta mensagem será removida somente da sua visualização desta conversa.</p><div class="avchat-v11-actions"><button class="secondary" type="button" onclick="fecharExcluirMensagemChatV11()">Cancelar</button><button class="danger" type="button" onclick="confirmarExcluirMensagemChatV11()">Apagar</button></div></div>';document.body.appendChild(ov);return ov}
   window.abrirExcluirMensagemChatV11=function(id){deleteMessageIdV11=String(id);closeBubbleMenu();ensureDeleteModal().hidden=false};
   window.fecharExcluirMensagemChatV11=function(){deleteMessageIdV11='';const ov=document.getElementById('avChatDeleteMessageV11');if(ov)ov.hidden=true};
   window.confirmarExcluirMensagemChatV11=function(){const m=mensagemById(deleteMessageIdV11),o=me();if(m&&o){let arr=listField(m,'chatExcluidaPor');if(!arr.includes(o))arr.push(o);m.chatExcluidaPor=arr;try{saveDB()}catch(_){}}window.fecharExcluirMensagemChatV11();try{renderBatePapoAV()}catch(_){} };
 
-  function ensureForwardModal(){let ov=document.getElementById('avChatForwardV11');if(ov)return ov;ov=document.createElement('div');ov.id='avChatForwardV11';ov.className='avchat-v11-overlay';ov.hidden=true;ov.innerHTML='<div class="avchat-v11-card"><h3>Encaminhar mensagem</h3><p>Escolha uma conversa para receber esta mensagem.</p><div id="avChatForwardListV11" class="avchat-forward-list-v11"></div><div class="avchat-v11-actions"><button class="secondary" type="button" onclick="fecharEncaminharMensagemChatV11()">Cancelar</button></div></div>';ov.addEventListener('click',function(e){if(e.target===ov)window.fecharEncaminharMensagemChatV11()});document.body.appendChild(ov);return ov}
+  function ensureForwardModal(){let ov=document.getElementById('avChatForwardV11');if(ov)return ov;ov=document.createElement('div');ov.id='avChatForwardV11';ov.className='avchat-v11-overlay';ov.hidden=true;ov.innerHTML='<div class="avchat-v11-card"><h3>Encaminhar mensagem</h3><p>Escolha uma conversa para receber esta mensagem.</p><div id="avChatForwardListV11" class="avchat-forward-list-v11"></div><div class="avchat-v11-actions"><button class="secondary" type="button" onclick="fecharEncaminharMensagemChatV11()">Cancelar</button></div></div>';document.body.appendChild(ov);return ov}
   window.abrirEncaminharMensagemChatV11=function(id){
     const msg=mensagemById(id);if(!msg)return;forwardMessageIdV11=String(id);closeBubbleMenu();const ov=ensureForwardModal(),list=ov.querySelector('#avChatForwardListV11'),atual=me();let html='';
     const users=(globalConfig?.usuarios||[]).filter(function(u){const o=op(u.operador);return o&&o!==atual}).sort(function(a,b){return String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR')});
@@ -36903,7 +36906,7 @@ body.dark-mode .avchat-pinned-bar-v11{background:linear-gradient(135deg,rgba(27,
   }
 
   /* Visualizador de mídia com salvar */
-  function ensureMediaViewer(){let ov=document.getElementById('avChatMediaViewerV11');if(ov)return ov;ov=document.createElement('div');ov.id='avChatMediaViewerV11';ov.className='avchat-v11-overlay';ov.hidden=true;ov.innerHTML='<div class="viewer-v11"><div class="viewer-head-v11"><strong id="avChatViewerTitleV11">Mídia</strong><div class="viewer-actions-v11"><button id="avChatViewerSaveV11" type="button" title="Salvar mídia" aria-label="Salvar mídia"><svg viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg></button><button type="button" title="Fechar" aria-label="Fechar" onclick="fecharMidiaChatV11()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div><div id="avChatViewerBodyV11" class="viewer-body-v11"></div></div>';ov.addEventListener('click',function(e){if(e.target===ov)window.fecharMidiaChatV11()});document.body.appendChild(ov);return ov}
+  function ensureMediaViewer(){let ov=document.getElementById('avChatMediaViewerV11');if(ov)return ov;ov=document.createElement('div');ov.id='avChatMediaViewerV11';ov.className='avchat-v11-overlay';ov.hidden=true;ov.innerHTML='<div class="viewer-v11"><div class="viewer-head-v11"><strong id="avChatViewerTitleV11">Mídia</strong><div class="viewer-actions-v11"><button id="avChatViewerSaveV11" type="button" title="Salvar mídia" aria-label="Salvar mídia"><svg viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg></button><button type="button" title="Fechar" aria-label="Fechar" onclick="fecharMidiaChatV11()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></div><div id="avChatViewerBodyV11" class="viewer-body-v11"></div></div>';document.body.appendChild(ov);return ov}
   function attachment(mid,aid){try{if(typeof obterAnexoMensagem==='function')return obterAnexoMensagem(mid,aid)}catch(_){}const m=mensagemById(mid);return (m?.anexos||[]).find(function(a){return String(a.id)===String(aid)})||null}
   window.abrirMidiaChatV11=function(mid,aid){const a=attachment(mid,aid);if(!a)return;const tipo=String(a.tipo||'');if(tipo.startsWith('audio/'))return;const ov=ensureMediaViewer(),body=ov.querySelector('#avChatViewerBodyV11'),title=ov.querySelector('#avChatViewerTitleV11'),save=ov.querySelector('#avChatViewerSaveV11');title.textContent=a.nome||'Mídia';body.innerHTML='';if(tipo.startsWith('image/')){const img=document.createElement('img');img.src=a.dataUrl||'';img.alt=a.nome||'Imagem';body.appendChild(img)}else if(tipo.startsWith('video/')){const v=document.createElement('video');v.src=a.dataUrl||'';v.controls=true;v.autoplay=true;v.playsInline=true;body.appendChild(v)}else{return}if(save){save.hidden=false;save.onclick=function(){window.salvarMidiaChatV11(mid,aid)}}ov.hidden=false};
   window.fecharMidiaChatV11=function(){const ov=document.getElementById('avChatMediaViewerV11');if(!ov)return;ov.hidden=true;ov.querySelectorAll('video,audio').forEach(function(x){try{x.pause();x.src=''}catch(_){}});const body=ov.querySelector('#avChatViewerBodyV11');if(body)body.innerHTML=''};
@@ -37766,7 +37769,7 @@ body:not(.dark-mode) #avChatBubbleMenuV11 button.danger .ico{color:#d93643!impor
   function positionMenuV21(btn,menu){const r=btn.getBoundingClientRect(),w=196,h=Math.min(184,menu.scrollHeight||184);let left=r.right-w,top=r.bottom+6;if(left<8)left=8;if(left+w>innerWidth-8)left=innerWidth-w-8;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-6);menu.style.left=Math.round(left)+'px';menu.style.top=Math.round(top)+'px'}
   function itemV21(icon,label,action,danger){return '<button class="avchat-side-menu-item-v21'+(danger?' danger':'')+'" type="button" data-action="'+action+'">'+icon+'<span>'+label+'</span></button>'}
   function openMenuV21(ev,info,btn){ev.preventDefault();ev.stopPropagation();const p=prefV21(info.key),m=ensureMenuV21();alvoMenuV21=info;document.querySelectorAll('.avchat-conv-action-v21.open').forEach(x=>x.classList.remove('open'));btn.classList.add('open');let html=itemV21(p.arquivada?svgV21.unarchive:svgV21.archive,p.arquivada?'Desarquivar':'Arquivar','archive')+itemV21(svgV21.pin,p.fixada?'Desafixar':'Fixar','pin')+itemV21(p.silenciada?svgV21.unmute:svgV21.mute,p.silenciada?'Ativar notificações':'Silenciar','mute');html+=info.tipo==='GRUPO'?itemV21(svgV21.leave,'Sair do grupo','leave',true):itemV21(svgV21.trash,'Excluir conversa','delete',true);m.innerHTML=html;m.hidden=false;positionMenuV21(btn,m);m.querySelectorAll('[data-action]').forEach(x=>x.onclick=function(e){e.stopPropagation();executeV21(x.dataset.action)});}
-  function ensureConfirmV21(){let ov=document.getElementById('avChatSidebarConfirmV21');if(ov)return ov;ov=document.createElement('div');ov.id='avChatSidebarConfirmV21';ov.hidden=true;ov.innerHTML='<div class="avchat-side-confirm-card-v21"><h3 id="avChatSideConfirmTitleV21"></h3><p id="avChatSideConfirmTextV21"></p><div class="avchat-side-confirm-actions-v21"><button class="cancel" type="button">Cancelar</button><button class="danger" type="button" id="avChatSideConfirmOkV21">Confirmar</button></div></div>';ov.addEventListener('click',e=>{if(e.target===ov)closeConfirmV21()});ov.querySelector('.cancel').onclick=closeConfirmV21;ov.querySelector('#avChatSideConfirmOkV21').onclick=function(){const fn=acaoConfirmadaV21;closeConfirmV21();if(typeof fn==='function')fn()};document.body.appendChild(ov);return ov}
+  function ensureConfirmV21(){let ov=document.getElementById('avChatSidebarConfirmV21');if(ov)return ov;ov=document.createElement('div');ov.id='avChatSidebarConfirmV21';ov.hidden=true;ov.innerHTML='<div class="avchat-side-confirm-card-v21"><h3 id="avChatSideConfirmTitleV21"></h3><p id="avChatSideConfirmTextV21"></p><div class="avchat-side-confirm-actions-v21"><button class="cancel" type="button">Cancelar</button><button class="danger" type="button" id="avChatSideConfirmOkV21">Confirmar</button></div></div>';ov.querySelector('.cancel').onclick=closeConfirmV21;ov.querySelector('#avChatSideConfirmOkV21').onclick=function(){const fn=acaoConfirmadaV21;closeConfirmV21();if(typeof fn==='function')fn()};document.body.appendChild(ov);return ov}
   function closeConfirmV21(){const ov=document.getElementById('avChatSidebarConfirmV21');if(ov)ov.hidden=true;acaoConfirmadaV21=null}
   function askV21(title,text,fn){const ov=ensureConfirmV21();ov.querySelector('#avChatSideConfirmTitleV21').textContent=title;ov.querySelector('#avChatSideConfirmTextV21').textContent=text;acaoConfirmadaV21=fn;ov.hidden=false}
   function cleanupConversationV21(info){const op=opV21();if(!db||!op)return;db.chatLimpezaPorUsuario=(db.chatLimpezaPorUsuario&&typeof db.chatLimpezaPorUsuario==='object')?db.chatLimpezaPorUsuario:{};db.chatLimpezaPorUsuario[op]=(db.chatLimpezaPorUsuario[op]&&typeof db.chatLimpezaPorUsuario[op]==='object')?db.chatLimpezaPorUsuario[op]:{};db.chatLimpezaPorUsuario[op][info.key]=Date.now();delete prefsRootV21()[info.key];try{if(String(avChatSelecionadoOp||'')===String(info.id)){avChatSelecionadoOp='';avChatSelecionadoGrupoId=''}}catch(_){}saveAndRenderV21()}
