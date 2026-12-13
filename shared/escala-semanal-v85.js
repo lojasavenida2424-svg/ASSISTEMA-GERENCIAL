@@ -33,7 +33,7 @@
   render();focusBefore=document.activeElement;overlay.hidden=false;document.addEventListener('keydown',tecla,true);overlay.querySelector('.av85-close').focus();
  };
  overlay.querySelector('.av85-close').onclick=fechar;overlay.querySelector('.av85-cancel').onclick=fechar;
- overlay.addEventListener('click',e=>{if(e.target===overlay)fechar()});
+ 
  overlay.querySelector('.av85-apply').onclick=()=>{
   const fields=[...overlay.querySelectorAll('select[data-func]')],missing=fields.find(x=>!x.value);
   if(missing){$('av85Msg').textContent='Selecione uma opção para cada colaborador.';missing.focus();return;}

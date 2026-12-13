@@ -8683,11 +8683,7 @@
         "click",
         closeDeveloperImportModal
       );
-      modal.addEventListener("click", event => {
-        if(event.target.id === "developerImportModal"){
-          closeDeveloperImportModal();
-        }
-      });
+      
 
       $("#developerImportFile").addEventListener("change", event => {
         const file = event.target.files?.[0] || null;
@@ -14083,7 +14079,7 @@ ${fallbackText}`;
 
     $("#closeModalBtn").addEventListener("click", closeModal);
     $("#cancelModalBtn").addEventListener("click", closeModal);
-    $("#recordModal").addEventListener("click", e => { if(e.target.id === "recordModal") closeModal(); });
+    
 
     function updatePfPreview(){
       const total =
@@ -14175,9 +14171,7 @@ ${fallbackText}`;
     $("#newSystemUserBtn")?.addEventListener("click", () => openSystemUserModal());
     $("#closeSystemUserModalBtn")?.addEventListener("click", closeSystemUserModal);
     $("#cancelSystemUserModalBtn")?.addEventListener("click", closeSystemUserModal);
-    $("#systemUserModal")?.addEventListener("click", event => {
-      if(event.target.id === "systemUserModal") closeSystemUserModal();
-    });
+    
 
     $("#systemUserForm")?.addEventListener("submit", event => {
       event.preventDefault();
@@ -14250,9 +14244,7 @@ ${fallbackText}`;
 
     $("#closeEmployeeModalBtn").addEventListener("click", closeEmployeeModal);
     $("#cancelEmployeeModalBtn").addEventListener("click", closeEmployeeModal);
-    $("#employeeModal").addEventListener("click", event => {
-      if(event.target.id === "employeeModal") closeEmployeeModal();
-    });
+    
 
     $("#employeeForm").addEventListener("submit", event => {
       event.preventDefault();

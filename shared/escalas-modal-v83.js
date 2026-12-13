@@ -103,7 +103,7 @@
     hide();
   }
   overlay.querySelector('.av-escala-dialog-close').addEventListener('click', closeCurrent);
-  overlay.addEventListener('click', ev => { if (ev.target === overlay) closeCurrent(); });
+  
   document.addEventListener('keydown', ev => {
     if (overlay.hidden) return;
     if (ev.key === 'Escape') {
