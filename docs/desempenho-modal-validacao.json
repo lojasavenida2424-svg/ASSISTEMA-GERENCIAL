@@ -1,0 +1,16 @@
+{
+  "ambiente": "DOM simulado (jsdom)",
+  "alteracoesInternas": 500,
+  "antes": {
+    "extraCallbacks": 10,
+    "dynamicPanel": true,
+    "reopen": true,
+    "escape": true
+  },
+  "depois": {
+    "extraCallbacks": 0,
+    "dynamicPanel": true,
+    "reopen": true,
+    "escape": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "tests": "passed",
+  "errors": [],
+  "missing": [],
+  "overflow": false,
+  "ambiente": "Chromium headless, dados demonstrativos locais e chamadas externas bloqueadas",
+  "verificacoes": [
+    "Agenda unificada e contadores",
+    "Filtro por tipo e busca por pessoa",
+    "Seleção de dia no calendário",
+    "Mudança de mês e virada de ano",
+    "Abertura e edição de domingo/feriado",
+    "Abertura e edição de limpeza e provador",
+    "Criação e salvamento de limpeza com atualização do resumo",
+    "Exclusão de inativos dos seletores de limpeza/provador",
+    "Abertura de mês salvo",
+    "Cancelamento da troca de período preserva alterações",
+    "Autoria do salvamento mensal usa usuário da sessão",
+    "Abertura de almoço vinculado ao domingo",
+    "Cancelamento de exclusão de almoço preserva registro",
+    "Temas claro e escuro",
+    "Tela de celular com largura de 390 pixels sem transbordamento da aba"
+  ],
+  "testes_existentes": {
+    "arquivos": 22,
+    "aprovados": 22,
+    "falhas": 0
+  },
+  "dados_de_producao_alterados": false,
+  "publicado": false
+}

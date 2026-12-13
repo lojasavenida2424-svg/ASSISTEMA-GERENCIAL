@@ -1,0 +1,90 @@
+[
+  {
+    "arquivo": "app-icons.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "cargo-policy.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "configuracoes-v65.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "desempenho-recursos.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "estoque-av-supabase-write.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "estoque-av-v21-integridade.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "estoque-av-v212-integridade.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "estoque-av-v22-integridade.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "estoque-av-v23-correcoes.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "gerencial-login-v211-retrocompatibilidade.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "gerencial-login-v212-preservado.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "gerencial-login-v22-preservado.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "operacional-correcao.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "operacional-dialogos.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "operacional-navegacao-v2.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "operacional-perfil-tema-senha.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "resultado-opening-path.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "resultado-sync.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "resultados-gerencial-integration.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "sincronizacao-concorrencia.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "tabela-acompanhamento-print.test.js",
+    "resultado": "aprovado"
+  },
+  {
+    "arquivo": "tema-dialogos-individuais.test.js",
+    "resultado": "falha preexistente"
+  }
+]
