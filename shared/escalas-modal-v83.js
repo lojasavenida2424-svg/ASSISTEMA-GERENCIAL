@@ -119,8 +119,21 @@
     if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
     else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
   });
-  const observer = new MutationObserver(update);
-  observer.observe(body, {attributes:true, attributeFilter:['class'], subtree:true, childList:true});
+  // Observar somente as classes dos painéis e inserções diretas no contêiner.
+  // Renderizar centenas de células não exige recalcular o estado do diálogo.
+  const observedPanels = new WeakSet();
+  function observePanels() {
+    for (const id of ids) {
+      const panel = byId(id);
+      if (panel && panel.parentElement === body && !observedPanels.has(panel)) {
+        observedPanels.add(panel);
+        observer.observe(panel, {attributes:true, attributeFilter:['class']});
+      }
+    }
+  }
+  const observer = new MutationObserver(() => { observePanels(); update(); });
+  observer.observe(body, {childList:true});
+  observePanels();
   // Ao criar o painel MÊS no corpo do modal, o watcher vê a classe active.
   window.avFecharEditorEscalasV83 = closeCurrent;
   window.avAtualizarEditorEscalasV83 = update;

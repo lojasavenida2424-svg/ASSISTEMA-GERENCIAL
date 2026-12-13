@@ -16,7 +16,7 @@ function almocoRender(){const pessoas=almPessoas(), ids=new Set(pessoas.map(p=>p
 function almocoAdicionar(){if(!almChave())return avNotice('Selecione a escala de origem.');almGrupos.push({inicio:'18:00',fim:'19:00',pessoas:[]});almocoRender();}
 function almocoValidar(){if(!almChave()){avNotice('Selecione a escala de origem.');return false;}almocoRender();if(!almGrupos.length||almGrupos.some(g=>!g.inicio||!g.fim||g.inicio>=g.fim)){avNotice('Informe horários válidos.');return false;}return true;}
 function almocoSalvar(){if(!almocoValidar())return;db.escalasAlmoco||=[];const id=almChave(), obj={id,tipo:almTipoAtual(),origem:almFonte()?.id||null,grupos:JSON.parse(JSON.stringify(almGrupos)),atualizadoEm:agoraBR()};const i=db.escalasAlmoco.findIndex(e=>e.id===id);if(i<0)db.escalasAlmoco.push(obj);else db.escalasAlmoco[i]=obj;saveDB();avNotice('Escala de almoço salva.');}
-function almocoExcluir(){if(!almChave()||!confirm('Excluir esta escala de almoço?'))return;db.escalasAlmoco=(db.escalasAlmoco||[]).filter(e=>e.id!==almChave());saveDB();almocoCarregar();}
+async function almocoExcluir(){if(!almChave()||!await avConfirm('Excluir esta escala de almoço?'))return;db.escalasAlmoco=(db.escalasAlmoco||[]).filter(e=>e.id!==almChave());saveDB();almocoCarregar();}
 function almocoTexto(){const ps=almPessoas();return `AVENIDA — ESCALA DE ALMOÇO — ${almTipoAtual()}${almFonte()?' — '+dataBRSimples(almFonte().data):''}\n\n`+almGrupos.map(g=>`${g.inicio} às ${g.fim}\n${g.pessoas.map(id=>ps.find(p=>p.id===id)?.nome).join('\n')}`).join('\n\n');}
 function almocoWhats(){if(almocoValidar())window.open('https://wa.me/?text='+encodeURIComponent(almocoTexto()),'_blank','noopener');}
 /* Impressão documental Avenida — geometria do PDF aprovado pelo gerente. */
